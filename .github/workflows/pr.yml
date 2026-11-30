@@ -47,8 +47,8 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          COMMITLINT_CLI_VER: ${{ vars.COMMITLINT_CLI_VER || '21.2.4' }}
-          COMMITLINT_CFG_VER: ${{ vars.COMMITLINT_CFG_VER || '21.2.4' }}
+          COMMITLINT_CLI_VER: ${{ vars.COMMITLINT_CLI_VER || '21.3.0' }}
+          COMMITLINT_CFG_VER: ${{ vars.COMMITLINT_CFG_VER || '21.3.0' }}
         run: |
           npx --yes \
             -p @commitlint/cli@${COMMITLINT_CLI_VER} \
@@ -105,7 +105,7 @@ jobs:
 
       - name: Run govulncheck
         env: 
-          GOVULNCHECK_VER: ${{ vars.GOVULNCHECK_VER || 'v1.9.0' }}
+          GOVULNCHECK_VER: ${{ vars.GOVULNCHECK_VER || 'v1.10.1' }}
         run: |
           go run golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VER} \
             -mode=source \
@@ -126,9 +126,9 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         env:
-          ZIZMOR_VER: ${{ vars.ZIZMOR_VER || 'v1.32.0' }}
+          ZIZMOR_VER: ${{ vars.ZIZMOR_VER || 'v1.33.1' }}
         with:
           version: ${{ env.ZIZMOR_VER }}
           online-audits: true
