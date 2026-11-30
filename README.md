@@ -27,6 +27,7 @@ Config supports **JSON** and **YAML** (auto-detected by extension).
 ```yaml
 # config.yaml
 version: 1
+
 geosite:
   inputs:
     - name: v2fly
@@ -144,21 +145,21 @@ Or regenerate locally: `geomixer schema`
 
 ```
 geomixer mix [flags] <config>
-  -o, --output string     Output directory (default "./output")
-  -s, --geosite-only      Process geosite only
-  -i, --geoip-only        Process geoip only
-      --min-tls string    TLS minimum version (default "1.3")
-      --http-timeout      HTTP timeout (default 15s)
+  -o, --output string     Output directory (default: ./output)
+  -s, --geosite-only      Process geosite only (default: false)
+  -i, --geoip-only        Process geoip only (default: false)
+      --min-tls string    TLS minimum version (default: 1.3)
+      --http-timeout      HTTP timeout (default: 15s)
 
 geomixer schema [flags]
-  -o, --output string     Output directory (default "./jsonschema")
-  -f, --filename string   Schema filename (default "geomixer.schema.json")
+  -o, --output string     Output directory (default: ./jsonschema)
+  -f, --filename string   Schema filename (default: geomixer.schema.json)
 ```
 
 ## Benchmarks
 
 **Data sources:** v2fly/geoip (22 MB) + v2fly/domain-list-community (2.1 MB).
-**Machine:** Intel Core i7-9750H @ 2.6 GHz, 16 GB RAM, Go 1.26.
+**Machine:** Intel Core i7-9750H @ 2.6 GHz, 16 GB RAM, Go 1.27.
 
 One geoip + one geosite category, combined sequential run:
 
@@ -170,7 +171,7 @@ One geoip + one geosite category, combined sequential run:
 
 ## Development
 
-**Requirements:** Go 1.26+
+**Requirements:** Go 1.27+
 
 ```bash
 # Lint
