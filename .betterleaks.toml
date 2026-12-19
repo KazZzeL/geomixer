@@ -1,18 +1,15 @@
 # Title for the betterleaks configuration file.
 title = "Custom Betterleaks configuration"
 
+prefilter = '''
+matchesAny(attributes["path"], [
+    `(?:^|/)\.env$`,
+    `(?:^|/)\.env\..+$`
+])
+'''
+
 [extend]
 # useDefault will extend the default betterleaks config built in to the binary
 # the latest version is located at:
 # https://github.com/betterleaks/betterleaks/blob/master/config/betterleaks.toml
 useDefault = true
-
-# Global allowlists have a higher order of precedence than rule-specific allowlists.
-# If a commit listed in the `commits` field below is encountered then that commit will be skipped and no
-# secrets will be detected for said commit. The same logic applies for regexes and paths.
-[[allowlists]]
-description = "Ignore local env files"
-paths = [
-    '''^\.env$''',
-    '''^\.env\..+$'''
-]

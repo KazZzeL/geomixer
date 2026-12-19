@@ -105,7 +105,7 @@ jobs:
 
       - name: Run govulncheck
         env: 
-          GOVULNCHECK_VER: ${{ vars.GOVULNCHECK_VER || 'v1.10.1' }}
+          GOVULNCHECK_VER: ${{ vars.GOVULNCHECK_VER || 'v1.11.0' }}
         run: |
           go run golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VER} \
             -mode=source \

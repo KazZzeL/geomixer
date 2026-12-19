@@ -41,7 +41,7 @@ jobs:
       - name: Install betterleaks
         uses: jaxxstorm/action-install-gh-release@b82b2052fdf822192f2119b7e289a6f63e668bc8 # v4.0.0
         env:
-          BETTERLEAKS_VER: ${{ vars.BETTERLEAKS_VER || 'v1.10.1' }}
+          BETTERLEAKS_VER: ${{ vars.BETTERLEAKS_VER || 'v2.0.3' }}
         with:
           repo: betterleaks/betterleaks
           tag: ${{ env.BETTERLEAKS_VER }}
@@ -51,13 +51,28 @@ jobs:
 
       - name: Run betterleaks
         run: |
-          betterleaks dir . \
+          set +e
+          betterleaks fs . \
             --config .betterleaks.toml \
-            --report-format junit \
-            --report-path "$REPORT_NAME" \
-            --timeout 300 \
-            --validation \
-            --verbose
+            --output betterleaks.json \
+            --validate \
+            --redact
+          EXIT_CODE=$?
+          set -e
+
+          jq -r '
+            (.findings // []) as $f |
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "<testsuite name=\"betterleaks\" tests=\"\($f | length)\" failures=\"\($f | length)\">",
+            ($f[] |
+              "  <testcase name=\"\(.rule_id // "secret" | @html)\" classname=\"\(.location.path // "unknown" | @html):\(.location.start_line // 0)\">" +
+              "<failure message=\"Leaked secret detected (\(.rule_id // "unknown" | @html))\">File: \(.location.path // "unknown" | @html), Line: \(.location.start_line // 0), Status: \(.validation.status // "unchecked" | @html)</failure>" +
+              "</testcase>"
+            ),
+            "</testsuite>"
+          ' betterleaks.json > "$REPORT_NAME"
+
+          exit $EXIT_CODE
 
       - name: Upload results artifact
         if: ${{ !cancelled() && inputs.report_ttl >= 0 }}
